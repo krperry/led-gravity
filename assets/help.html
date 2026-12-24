@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LED Gravity help</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem;
+       font: 1.125rem/1.6 Arial, Helvetica, sans-serif; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid; padding: .45rem .7rem; text-align: left;
+         vertical-align: top; }
+li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>LED Gravity help</h1>
+<nav aria-labelledby="contents">
+<h2 id="contents">On this page</h2>
+<ul>
+<li><a href="#start">Start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#rules">Rules</a></li>
+<li><a href="#levels">Levels</a></li>
+<li><a href="#practice">Practice</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#menus">Menus</a></li>
+<li><a href="#by-ear">Playing LED Gravity by ear</a></li>
+</ul>
+</nav>
+<p>Three reflex games of falling lights in the style of the LED handhelds of about 1980. Sort falling cells into two bins, keep orbs bouncing, and guide cargo pods into a moving ring. Everything falls on a steady beat, and the beat gets faster.</p>
+<p>You can play it entirely by ear. Sighted players see four tracks of lights. Both play the same games by the same rules.</p>
+<h2 id="start">Start</h2>
+<p>On Windows, download the installer from the <a href="https://github.com/krperry/led-gravity/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
+<p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
+<pre><code>uv run main.py</code></pre>
+<p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
+<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<h2 id="how-to-play">How to play</h2>
+<p>Things fall down four tracks, eight rows each. The keys of the tracks are A, S, D and F, from left to right. Each track has a note of its own, from low on the left to high on the right.</p>
+<p>A falling thing beats once in each row. Near the bottom the beat gets quicker: one, one, one-two, one-two, one-two-three, <strong>now</strong>. Press on the now. A little before or after is fine too.</p>
+<ul><li><strong>Cell sorter:</strong> cells fall. A round one has a round tone and goes left. A square one buzzes and goes right. Choose the track with A, S, D or F at any time. When the cell is at the bottom, press Left or Right Arrow.</li>
+<li><strong>Bounce relay:</strong> when an orb is at the bottom, press the key of its track. The orb flies up, and you hear to which track it goes. On the easy level it stays on its track. On the standard and hard levels it may go to another one, and more orbs join in.</li>
+<li><strong>Docking rings:</strong> a pod comes down while a ring moves along the bottom. Move the pod with Left and Right Arrow, or put it on a track with A, S, D or F. When it is at the bottom and above the ring, press Space.</li></ul>
+<h2 id="keys">Keys</h2>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">A, S, D, F</th><td>The four tracks: choose a gate, throw up an orb, or move the pod</td></tr>
+<tr><th scope="row">Left and Right Arrow</th><td>Send a cell into the left or right bin, or move the pod</td></tr>
+<tr><th scope="row">Space bar</th><td>Dock the pod</td></tr>
+<tr><th scope="row">Enter</th><td>Start, and go on after a game</td></tr>
+<tr><th scope="row">G</th><td>Score, how many in a row, and the speed</td></tr>
+<tr><th scope="row">M</th><td>Misses</td></tr>
+<tr><th scope="row">P</th><td>What is falling and where, the ring, and your gate</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr></tbody></table>
+<p>S is always a track here, never the score. The question keys change nothing, but the game goes on while you listen. To take your time, press Escape first.</p>
+<h2 id="rules">Rules</h2>
+<ul><li><strong>The window</strong> is open for two rows: from one row before the beat at the bottom until one row after it. The yellow frame on the screen shows it.</li>
+<li><strong>Points:</strong> a catch is 10 points, and 15 if it is exactly on the beat. A pod is 20, and 30 on the beat.</li>
+<li><strong>In a row:</strong> every fifth catch in a row gives a bonus: 10, then 20, up to 50.</li>
+<li><strong>Misses:</strong> a thing that falls through, or a cell in the wrong bin. Five misses end the game.</li>
+<li><strong>Too early:</strong> a key before the window is no miss, but it ends your row and locks that track for a third of a second. So pressing all the time does not help.</li>
+<li><strong>A bump:</strong> if you press Space when the pod is not above the ring, your row ends, the controls lock for a third of a second, and the pod will be worth 5 points less. You can try again while the window is open.</li>
+<li><strong>Speed:</strong> after every 8 catches things fall 7 percent faster, down to a limit.</li></ul>
+<h2 id="levels">Levels</h2>
+<table><thead><tr><th scope="col">Level</th><th scope="col">Seconds for a row</th><th scope="col">At the fastest</th><th scope="col">At the same time</th><th scope="col">Ring</th></tr></thead><tbody><tr><th scope="row">Easy</th><td>0.55</td><td>0.38</td><td>1</td><td>Turns only at the ends</td></tr>
+<tr><th scope="row">Standard</th><td>0.45</td><td>0.27</td><td>2</td><td>Turns only at the ends</td></tr>
+<tr><th scope="row">Hard</th><td>0.36</td><td>0.20</td><td>3</td><td>May turn around anywhere</td></tr></tbody></table>
+<p>A pod takes 1.4 times as long for each row, and there is only one at a time. Two things never reach the bottom at the same moment, on any level.</p>
+<h2 id="practice">Practice</h2>
+<p>Practice is slow, does not count misses against you, and ends after 12 things: the relay and the sorter with one, two or four tracks, and docking with a ring that rests or moves.</p>
+<h2 id="settings">Settings</h2>
+<p>The game remembers your choices and high scores in <code>%APPDATA%\LED Gravity</code>.</p>
+<ul><li>Sounds for blind players: on or off. When off, a game has only the arcade sounds and no speech.</li>
+<li>Announcements: full, short or off</li>
+<li>Speakers: stereo or mono. Mono takes the pan away. The notes still tell the four tracks apart.</li>
+<li>Sound delay: makes up for headphones that play late. Wireless ones often do. The game then takes the beat to be when you hear it.</li>
+<li>Volumes: a master volume and one for each kind of sound. Each can be turned off.</li>
+<li>Display: brightness, high contrast, full screen. The window can be any size.</li>
+<li>Opening announcement: on, off, or play it now</li>
+<li>Try the sound device again: if it did not open at the start</li>
+<li>Restore the default settings: asks first</li></ul>
+<p>Settings change what you hear and see. They never make the game easier. Your screen reader sets the volume of the speech.</p>
+<h2 id="menus">Menus</h2>
+<p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
+<h2 id="by-ear">Playing LED Gravity by ear</h2>
+<p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
+<h3 id="the-first-ten-minutes">The first ten minutes</h3>
+<ol><li>In the main menu, open Practice, then Learn the sounds. Play the four tracks, then the beats: near, almost there, now.</li>
+<li>Choose Relay, one track. You need one key only: A. Listen to the rhythm and press on the last beat.</li>
+<li>Choose Relay, two tracks. The keys are A and F, low and high.</li>
+<li>Go on with four tracks. Then try the sorter in the same order.</li>
+<li>Choose Docking, ring at rest. The ring is on F, on the far right. Move the pod there and press Space on the beat.</li>
+<li>When these go well, choose the easy level in the main menu.</li></ol>
+<h3 id="every-sound">Every sound</h3>
+<table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th><th scope="col">Where</th></tr></thead><tbody><tr><th scope="row">Round cell</th><td>A soft round tone for each beat</td><td>The note and side of its track</td></tr>
+<tr><th scope="row">Square cell</th><td>A buzz for each beat</td><td>The note and side of its track</td></tr>
+<tr><th scope="row">Orb</th><td>A bell for each beat</td><td>The note and side of its track</td></tr>
+<tr><th scope="row">Pod</th><td>A humming double tone for each beat</td><td>The note and side of its track</td></tr>
+<tr><th scope="row">Falling</th><td>The note goes down a little with each row</td><td></td></tr>
+<tr><th scope="row">Nearer</th><td>Two beats in rows 3 and 2, three beats in row 1</td><td></td></tr>
+<tr><th scope="row">Now</th><td>One longer beat with a click, in row 0</td><td></td></tr>
+<tr><th scope="row">An orb goes up</th><td>A slide from the old track to the new one</td><td></td></tr>
+<tr><th scope="row">The ring</th><td>A small bell two times as high as the track's note, with a slide: up went right, down went left</td><td>The side of its track</td></tr>
+<tr><th scope="row">The pod is above the ring</th><td>Two quick high ticks</td><td></td></tr>
+<tr><th scope="row">You choose a track or move the pod</th><td>A short soft double tone</td><td>The note of the track</td></tr>
+<tr><th scope="row">Caught, on the beat</th><td>A bright chord</td><td>The note of the track</td></tr>
+<tr><th scope="row">Caught, a little early</th><td>Two bells, the second higher</td><td>The note of the track</td></tr>
+<tr><th scope="row">Caught, a little late</th><td>Two bells, the second lower</td><td>The note of the track</td></tr>
+<tr><th scope="row">Too early</th><td>Two low buzzes</td><td></td></tr>
+<tr><th scope="row">Too late</th><td>A slide down</td><td></td></tr>
+<tr><th scope="row">Nothing to catch there</th><td>A dull puff</td><td></td></tr>
+<tr><th scope="row">Missed</th><td>A crash with a falling note</td><td>The note of the track</td></tr>
+<tr><th scope="row">The wrong bin</th><td>Two low buzzes, the second longer and lower</td><td></td></tr>
+<tr><th scope="row">Docked</th><td>A clamp, then the sound of a catch</td><td></td></tr>
+<tr><th scope="row">A bump</th><td>A knock</td><td></td></tr>
+<tr><th scope="row">Five, ten and more in a row</th><td>A run of bells, longer each time</td><td></td></tr>
+<tr><th scope="row">It gets faster</th><td>Five quick rising notes</td><td></td></tr>
+<tr><th scope="row">The game is over</th><td>Four falling notes</td><td></td></tr></tbody></table>
+<p>Each track has its own sound channel, so a thing on one track never cuts off a thing on another.</p>
+<h3 id="what-speech-does">What speech does</h3>
+<p>While things fall, the game says nothing by itself. The sounds tell it all. The words of the last event are on the screen, and Backspace reads them. G, M and P speak when you ask. The other sounds are softer while the game speaks.</p>
+<h3 id="exercises">Exercises</h3>
+<ol><li><strong>Feel the beat.</strong> In Relay, one track, tap your foot with the beats, and press with your foot.</li>
+<li><strong>Read your catches.</strong> Try for five bright chords in a row. If the second note is always lower, you are late. Your headphones may be the reason: see Sound delay in Settings.</li>
+<li><strong>Name the track.</strong> In Relay, four tracks, say the letter of the track at the first beat.</li>
+<li><strong>Two hands.</strong> In the sorter, choose the track as soon as you hear the cell, and only then think about left or right.</li>
+<li><strong>Follow the ring.</strong> In Docking, moving ring, move the pod each time the ring moves, so that you hear the high ticks each time.</li></ol>
+<h3 id="one-ear-or-one-speaker">One ear or one speaker</h3>
+<p>Choose mono under Speakers in Settings. There is nothing new to learn: every track has its own note, low on the left and high on the right. The notes of two tracks never overlap, not even while a thing falls and its note goes down. Mono only takes the pan away. There are no ticks to count, which would be too slow for a beat.</p>
+<h3 id="speech">Speech</h3>
+<p>The game speaks through JAWS, NVDA or another running screen reader, or else Windows speech. Nothing you must react to is ever told by speech alone. When you ask a question during play, the game's sounds get softer for a moment so you can hear the answer.</p>
+<p>Settings, then Announcements, has three choices:</p>
+<ul><li><strong>Full:</strong> every result.</li>
+<li><strong>Short:</strong> fewer words.</li>
+<li><strong>Off:</strong> only what you must act on.</li></ul>
+<p>Backspace says the last message again.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<ul><li><strong>No sounds:</strong> open Settings and choose Try the sound device again. Then look at the master volume.</li>
+<li><strong>No speech:</strong> make sure your screen reader is running, and that Sounds for blind players is on.</li>
+<li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
+<li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
+<h3 id="what-has-not-been-tested">What has not been tested</h3>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-gravity/issues">the project's issues page</a>.</p>
+</main>
+</body>
+</html>
