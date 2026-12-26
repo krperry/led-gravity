@@ -1,12 +1,14 @@
 """LED Gravity, for blind and sighted players. Run: uv run main.py"""
 import pygame
 
+import classic
 import handheld
 import shell
 from game import (DOCK, LEVELS, MODES, OVER, PLAY, POD, READY, RELAY, ROUND,
                   SORT, Game, Rules)
-from original import (DRILLS, KIND, MORE, ORIGINAL, SPEED_OPTION,
-                      OriginalFirst, lessons, newer, or_original)
+from gamemenu import DRILLS, EXTENDED, HOW_EXTENDED, ORIGINAL, choices
+from original import (SPEED_OPTION, OriginalFirst, lessons, newer,
+                      or_original)
 from picture import Tracks
 from shell import LEARN, QUIZ, VOLUMES, Shell, plural
 
@@ -57,7 +59,7 @@ GUIDE = [
 
 class App(OriginalFirst, Shell):
     NAME = "LED Gravity"
-    VERSION = "1.1.0"                    # keep the same as pyproject.toml
+    VERSION = "1.2.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "ticking": "Result volume",
         "track0": "Track volume", "track1": "Track volume",
@@ -68,13 +70,15 @@ class App(OriginalFirst, Shell):
     VOLUME_LINES = ("Track volume", "Ring volume", "Key volume",
                     "Result volume", "Bonus volume")
     HANDHELD = handheld.Handheld
-    KINDS = {ORIGINAL: "",
-             "new, Cell sorter": "Cell sorter",
-             "new, Bounce relay": "Bounce relay",
-             "new, Docking rings": "Docking rings"}
+    GAMES = {
+        ORIGINAL: tuple(classic.MODES),
+        EXTENDED: tuple(MODES)}
+    GAME_OPTIONS = {
+        ORIGINAL: [*SPEED_OPTION, *handheld.OPTIONS],
+        EXTENDED: ["Level", DRILLS]}
     AGAIN = ("Start again",)
     OPTIONS = {
-        KIND: (tuple(KINDS), ORIGINAL), **SPEED_OPTION,
+        **choices(GAMES), **SPEED_OPTION,
         **handheld.OPTIONS,
         "Level": (tuple(LEVELS), "standard"),
         "Sound delay": (DELAYS, "none"),
@@ -84,10 +88,6 @@ class App(OriginalFirst, Shell):
         "Result volume": (VOLUMES, "80"),
         "Bonus volume": (VOLUMES, "40")}
     PAGES = {
-        "Main menu": ["Play", "Options", "High scores", "Settings", "Help"],
-        "Options": [KIND, *SPEED_OPTION, *handheld.OPTIONS, MORE, DRILLS],
-        MORE: [
-            "Level"],
         DRILLS: [
             "Relay, one track", "Relay, two tracks", "Relay, four tracks",
             "Sorter, one track", "Sorter, two tracks",
@@ -95,12 +95,12 @@ class App(OriginalFirst, Shell):
             "Docking, moving ring", "Practice guide"],
         "Settings": ["Sound delay"],
         "Help": [
-            LEARN, QUIZ, "How to play", "How to play the new kinds",
+            LEARN, QUIZ, "How to play", HOW_EXTENDED,
             "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start again", "Settings",
                       "Help", "Leave the game"]}
     TEXTS = {
-        "How to play": handheld.HELP, "How to play the new kinds": HELP,
+        "How to play": handheld.HELP, HOW_EXTENDED: HELP,
         "Practice guide": GUIDE,
         "About": [f"{NAME}, version {VERSION}. It plays like Mattel "
                   "Electronics Gravity of 1980, made again from its "

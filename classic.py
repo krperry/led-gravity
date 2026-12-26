@@ -41,8 +41,12 @@ class Rules:
 
 
 class Original(Engine):
-    def __init__(self, rules: Rules = Rules(), seed: int = 0) -> None:
+    def __init__(self, rules: Rules = Rules(), seed: int = 0,
+                 picked: str | None = None) -> None:
+        """picked: the game that any button starts. Without it each button
+        starts a game of its own, as on the handheld."""
         super().__init__()
+        self.picked = picked
         self.rules, self.dice = rules, random.Random(seed)
         self.state, self.mode, self.score = READY, None, 0
         self.clock = 0.0
@@ -58,7 +62,7 @@ class Original(Engine):
     # ---- the three buttons -----------------------------------------------
     def press(self, button: int) -> None:
         if self.state == READY:
-            self.choose(MODES[button])
+            self.choose(self.picked or MODES[button])
         elif self.state == LEVEL:
             self.state = LIVE
             self.tell("go")

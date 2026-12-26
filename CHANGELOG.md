@@ -3,6 +3,15 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.2.0, 25 December 2026
+
+- The main menu now has Game type, which is original or extended. The line
+  after it chooses a game of that type, and Options has only the options of
+  that type. Each type remembers its own game.
+- Play starts the chosen game. The original's three games are chosen in the
+  menu now, and any of the three buttons starts the game.
+- The newer kinds of game are now called the extended games.
+
 ## 1.1.0, 25 December 2026
 
 - The game now plays like Mattel's Gravity of 1980, with Juggling, Coin Drop

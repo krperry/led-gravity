@@ -7,8 +7,8 @@ the same games by the same rules.
 It has the three games of the original: Juggling, Coin Drop and Docking. There
 are only three buttons.
 
-Play starts the original. Everything that is different from it is a choice in
-Options, such as newer kinds of game.
+Play starts the original. To play the newer games, set Game type in the main
+menu to extended.
 
 ## Start
 
@@ -30,8 +30,8 @@ New to the game? Open Help, then Learn the sounds.
 
 ## How to play
 
-First choose a game. Left is Juggling, the middle is Coin Drop, and Right is
-Docking.
+Choose Juggling, Coin Drop or Docking in the main menu, under Original game.
+After Play, any of the three buttons starts it.
 
 Juggling lasts 45 seconds. Three balls lie at the bottom. Press the button
 under a ball to toss it up. Press again when it comes down, at the hit line or
@@ -85,9 +85,22 @@ where everything is.
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 
-## Options
+## Choose a game
 
-- **Kind of game:** the original, or one of the newer kinds below
+The main menu has these lines, in this order:
+
+1. **Play** starts the chosen game at once.
+2. **Game type** is original or extended. Original has the three
+   games of 1980. Extended has the newer games.
+3. **Original game** or **Extended game** chooses one of the games of that
+   type.
+4. **Options** has the options of that type.
+5. **High scores**, **Settings** and **Help** come last.
+
+The game remembers what you chose, also the next time you start it.
+
+## Options of the original
+
 - **Speed:** regular, half speed, 50 percent faster or super fast
 - **Balls to juggle:** 3, 2 or 1
 - **First level of Docking:** 1, 2, 3, 4, 5, 6, 7, 8 or 9
@@ -102,10 +115,10 @@ are left.
 [RESEARCH.md](RESEARCH.md) says how the original was studied and what is not
 known.
 
-## How to play the new kinds
+## How to play the extended games
 
-Choose one in Options, under Kind of game. Their practice is there too, under
-Practice for the new kinds of game.
+Set Game type to extended, and choose one under Extended game. Their practice
+is in Options, under Practice.
 
 Things fall down four tracks, eight rows each. The keys of the tracks are A,
 S, D and F, from left to right. Each track has a note of its own, from low on
@@ -126,7 +139,7 @@ before or after is fine too.
   Move the pod with Left and Right Arrow, or put it on a track with A, S, D or
   F. When it is at the bottom and above the ring, press Space.
 
-## Keys of the new kinds
+## Keys of the extended games
 
 | Key | What it does |
 |---|---|
@@ -144,7 +157,7 @@ before or after is fine too.
 S is always a track here, never the score. The question keys change nothing,
 but the game goes on while you listen. To take your time, press Escape first.
 
-## Rules of the new kinds
+## Rules of the extended games
 
 - **The window** is open for two rows: from one row before the beat at the
   bottom until one row after it. The yellow frame on the screen shows it.
@@ -163,7 +176,7 @@ but the game goes on while you listen. To take your time, press Escape first.
 - **Speed:** after every 8 catches things fall 7 percent faster, down to a
   limit.
 
-## Levels of the new kinds
+## Levels of the extended games
 
 | Level | Seconds for a row | At the fastest | At the same time | Ring |
 |---|---|---|---|---|
@@ -174,7 +187,7 @@ but the game goes on while you listen. To take your time, press Escape first.
 A pod takes 1.4 times as long for each row, and there is only one at a time.
 Two things never reach the bottom at the same moment, on any level.
 
-## Practice for the new kinds
+## Practice for the extended games
 
 Practice is slow, does not count misses against you, and ends after 12 things:
 the relay and the sorter with one, two or four tracks, and docking with a ring
@@ -250,10 +263,11 @@ line](https://cli.github.com/).
 
 - `classic.py`: the rules of the original, with no sound, picture or keys
 - `handheld.py`: the keys, words and sounds of the original
-- `original.py`: starts the original or a newer kind of game
-- `game.py`: the rules of the new kinds of game
+- `original.py`: starts the original or an extended game
+- `game.py`: the rules of the extended games
 - `LICENSE`: the MIT license
 - `engine.py`: the steady clock under the rules
+- `gamemenu.py`: the main menu, with the games and their options
 - `main.py`: this game's keys, words and use of sounds
 - `shell.py`: menus, speech, settings and the window
 - `sounds.py` and `waves.py`: every sound, made from arithmetic

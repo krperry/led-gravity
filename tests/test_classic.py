@@ -11,7 +11,8 @@ import shell
 from classic import (BOTTOM, COIN_COUNT, COINS, DOCKING, FALL, HIT_LINE,
                      JUGGLING, LEVEL, LIMIT, LIVE, OVER, READY, ROWS, SHOW,
                      Original, Rules)
-from original import KIND, ORIGINAL, SPEED
+from gamemenu import ORIGINAL, TYPE
+from original import SPEED
 
 LEFT, MIDDLE, RIGHT = range(3)
 
@@ -225,22 +226,33 @@ def app(tmp_path):
     return app
 
 
-def test_play_starts_the_original_unless_another_kind_is_chosen(tmp_path):
+def test_play_starts_the_original_unless_extended_is_chosen(tmp_path):
     app = make_app(tmp_path)
     app.welcoming = False
     app.key(pygame.K_RETURN)
     assert app.original and app.game.rules == Rules()
     app.leave_game()
-    app.chosen[KIND] = list(main.App.KINDS)[1]
+    app.chosen[TYPE] = main.EXTENDED
     app.actions()["Play"]()
     assert app.original is None and app.HINT == main.App.HINT
 
 
-def test_the_three_buttons_choose_the_game(app):
-    for key, mode in ((pygame.K_LEFT, JUGGLING), (pygame.K_DOWN, COINS),
-                      (pygame.K_SPACE, COINS), (pygame.K_RIGHT, DOCKING)):
-        app.start_original()
-        assert app.game.state == READY
+def pick(app, mode):
+    """Start one of the three games, as the main menu does."""
+    app.leave_game()
+    app.set_option(handheld.GAME, mode)
+    app.play_chosen()
+    assert app.game.state == READY and app.game.picked == mode
+
+
+@pytest.mark.parametrize("mode", (JUGGLING, COINS, DOCKING))
+def test_any_button_starts_the_chosen_game(app, mode):
+    for key in (pygame.K_LEFT, pygame.K_DOWN, pygame.K_SPACE, pygame.K_RIGHT):
+        pick(app, mode)
+        assert app.spoken[-1].startswith(f"{mode}. ")
+        for letter in "stl":
+            app.key(ord(letter))
+            assert app.spoken[-1].endswith(".")
         app.draw()
         app.key(key)
         assert app.game.mode == mode
@@ -261,7 +273,7 @@ def test_the_options(app):
     assert [ball["column"] for ball in app.game.balls] == [1]
     run_for(app, 2)
     assert app.game.clock == pytest.approx(44, abs=0.02)
-    app.start_original()
+    pick(app, DOCKING)
     app.key(pygame.K_RIGHT)
     assert app.game.level == 4 and not app.original.counts
 
@@ -271,10 +283,10 @@ def test_without_the_added_sounds_only_those_of_the_handheld_are_left(app):
     made, really = set(), app.sound
     app.sound = lambda name, *a, **k: made.add(name) or really(name, *a, **k)
     said, dice = len(app.spoken), random.Random(1)
-    for first in (pygame.K_LEFT, pygame.K_DOWN, pygame.K_RIGHT):
-        app.start_original()
+    for mode in (JUGGLING, COINS, DOCKING):
+        pick(app, mode)
         said = len(app.spoken)
-        app.key(first)
+        app.key(pygame.K_LEFT)
         while app.game.state != OVER:
             app.key(dice.choice((pygame.K_LEFT, pygame.K_DOWN,
                                  pygame.K_RIGHT, pygame.K_RIGHT)))
@@ -318,6 +330,7 @@ def test_a_blind_player_can_juggle(app):
 
 def test_a_blind_player_can_catch_coins(app):
     keys = (pygame.K_LEFT, pygame.K_DOWN, pygame.K_RIGHT)
+    pick(app, COINS)
     app.key(pygame.K_DOWN)
     listen(app, lambda app: [keys[s[2]] for s in heard(app, "coin_falls")],
            90, 0.25)
@@ -325,6 +338,7 @@ def test_a_blind_player_can_catch_coins(app):
 
 
 def test_a_blind_player_can_dock(app):
+    pick(app, DOCKING)
     app.key(pygame.K_RIGHT)
     for _ in range(3):
         app.key(pygame.K_LEFT)
@@ -366,7 +380,7 @@ def test_the_menu_stops_the_original(app):
 
 def test_every_lesson_plays(app):
     app.leave_game()
-    assert app.chosen[KIND] == ORIGINAL
+    assert app.chosen[TYPE] == ORIGINAL
     app.open_page(shell.LEARN)
     for item in app.learn_items():
         app.play_item(item)

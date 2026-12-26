@@ -9,6 +9,7 @@ from shell import INDICATORS, plural
 
 BUTTONS = {pygame.K_LEFT: 0, pygame.K_DOWN: 1, pygame.K_SPACE: 1,
            pygame.K_RIGHT: 2}
+GAME = "Original game"                   # as gamemenu.py calls this line
 BALLS, FIRST = "Balls to juggle", "First level of Docking"
 OPTIONS = {BALLS: (("3", "2", "1"), "3"),
            FIRST: (tuple(str(n) for n in range(1, 10)), "1")}
@@ -21,8 +22,8 @@ HELP = [
     "This plays like Mattel's Gravity of 1980. It holds three games, and has "
     "three buttons. They are Left Arrow, Down Arrow or Space, and Right "
     "Arrow.",
-    "First choose a game. Left is Juggling, the middle is Coin Drop, and "
-    "Right is Docking.",
+    "Choose Juggling, Coin Drop or Docking in the main menu, under Original "
+    "game. After Play, any of the three buttons starts it.",
     "Juggling lasts 45 seconds. Three balls lie at the bottom. Press the "
     "button under a ball to toss it up. Press again when it comes down, at "
     "the hit line or below it. Each toss is a point.",
@@ -54,7 +55,7 @@ HELP = [
     "To ask: S for the score, T for the time or the coins that are left, and "
     "L for where everything is.",
     "Options changes the speed, the balls and the first level of Docking. "
-    "Kind of game has the newer games. "
+    "Game type has the newer games. "
     f"{INDICATORS}, in Settings, turns the added sounds and speech off.",
 ]
 
@@ -67,7 +68,8 @@ class Handheld(Base):
 
     def __init__(self, app, seed: int) -> None:
         super().__init__(app, Original(Rules(
-            int(app.chosen[BALLS]), int(app.chosen[FIRST])), seed))
+            int(app.chosen[BALLS]), int(app.chosen[FIRST])), seed,
+            app.chosen[GAME]))
         self.ticking = 0.0
 
     @property
@@ -194,8 +196,7 @@ class Handheld(Base):
             return f"Level {g.level}. Press any button."
         if g.mode:
             return f"{g.mode}. {self.time_text()}"
-        return ("Left Arrow for Juggling, Down Arrow for Coin Drop, or Right "
-                "Arrow for Docking.")
+        return f"{g.picked}. Press Left, Down or Right Arrow to start."
 
     def score_text(self) -> str:
         return f"{plural(self.game.score, 'point')}."
@@ -206,7 +207,7 @@ class Handheld(Base):
             return (f"{plural(g.coins_left, 'coin')} to come, "
                     f"{plural(g.columns, 'column')}.")
         if g.mode is None:
-            return "Choose a game first."
+            return f"{g.picked} has not started."
         level = f"Level {g.level}, " if g.mode == DOCKING else ""
         return f"{level}{plural(g.seconds, 'second')} left."
 
@@ -231,7 +232,7 @@ class Handheld(Base):
     def score_line(self) -> str:
         g = self.game
         if g.mode is None:
-            return "Choose one of the three games"
+            return g.picked
         return f"{g.mode}   {self.score_text()}   {self.time_text()}"
 
     def prompt(self) -> str:
@@ -241,7 +242,7 @@ class Handheld(Base):
                     COINS: "Catch the coin when it falls",
                     DOCKING: "Right: faster   Left: slower   Down: dock"
                     }[g.mode]
-        return {READY: "Left: Juggling   Down: Coin Drop   Right: Docking",
+        return {READY: "Left, Down or Right: start",
                 LEVEL: "Any button: start", OVER: "Enter: menu"}.get(
                     g.state, "")
 
