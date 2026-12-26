@@ -193,6 +193,15 @@ Practice is slow, does not count misses against you, and ends after 12 things:
 the relay and the sorter with one, two or four tracks, and docking with a ring
 that rests or moves.
 
+## Options of the extended games
+
+All three extended games use the level. Practice is always easy.
+
+- **Level:** easy; standard; hard. At first standard.
+- **Practice:** Relay, one track; Relay, two tracks; Relay, four tracks;
+  Sorter, one track; Sorter, two tracks; Sorter, four tracks; Docking, ring at
+  rest; Docking, moving ring; Practice guide.
+
 ## Settings
 
 The game remembers your choices and high scores in `%APPDATA%\LED Gravity`.
