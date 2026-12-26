@@ -1,6 +1,7 @@
 """Draws the four tracks, what falls, the gates and the ring."""
 import pygame
 
+import classic
 from game import DOCK, OVER, POD, READY, ROUND, SORT, SQUARE, TRACKS, Game
 from panel import BLACK, RED, WHITE, YELLOW, Panel
 
@@ -83,6 +84,49 @@ class Tracks(Panel):
                 surface, self.lit(RED) if number < game.misses else BLACK,
                 (x, 72), 11)
             pygame.draw.circle(surface, WHITE, (x, 72), 11, 2)
+
+    # ---- the original games ----------------------------------------------
+    def original(self, surface, game) -> None:
+        """Three columns of nine lights, and three digits."""
+        def place(column, row):
+            return 600 + (column - 1) * 130, 178 + row * 55
+
+        def lamp(column, row, shape="dot", color=RED, size=20):
+            self.light(surface, place(column, row), shape, color, size)
+
+        self.window(surface, (600, 24), "", f"{game.digits:3d}", 28)
+        pygame.draw.rect(surface, WHITE, (380, 146, 440, 504), 2)
+        line = (178 + 5 * 55 + 178 + 6 * 55) // 2
+        pygame.draw.line(surface, RED, (380, line), (820, line), 3)
+        self.text(surface, "HIT LINE", (900, line), 18)
+        for column in range(classic.COLUMNS):
+            for row in range(classic.ROWS):
+                lamp(column, row, "off")
+        for ball in game.balls:
+            lamp(ball["column"], ball["row"])
+        if game.coin:
+            lamp(game.coin["column"], game.coin["row"], "square", size=17)
+        if game.mode == classic.DOCKING and game.state != classic.OVER:
+            middle = game.target
+            for column, row in ((1, middle - 1), (1, middle + 1),
+                                (0, middle), (2, middle)):
+                lamp(column, row % classic.ROWS, "ring", YELLOW)
+            lamp(1, game.craft, "square", size=15)
+        if game.mode is None:
+            for column, name in enumerate(classic.MODES):
+                lamp(column, 8)
+                self.text(surface, name, (600 + (column - 1) * 130, 575),
+                          17)
+        if game.mode == classic.COINS:
+            self.text(surface, "COLUMNS", (250, 300), 20)
+            self.text(surface, str(game.columns), (250, 340), 36)
+            self.text(surface, "COINS LEFT", (250, 420), 20)
+            self.text(surface, str(game.coins_left), (250, 460), 36)
+        elif game.mode == classic.DOCKING:
+            self.text(surface, "LEVEL", (250, 300), 20)
+            self.text(surface, str(game.level), (250, 340), 36)
+            self.text(surface, "SPEED", (250, 420), 20)
+            self.text(surface, str(game.speed), (250, 460), 36)
 
 
 def draw_icon(big: pygame.Surface) -> None:

@@ -4,17 +4,34 @@ You need no sight, no stereo and no fast speech to play. The sounds and the
 picture show the same game at the same moment. Neither tells more than the
 other, and playing by ear is not an easier game.
 
-## The first ten minutes
+## The original game by ear
 
-1. In the main menu, open Practice, then Learn the sounds. Play the four
-   tracks, then the beats: near, almost there, now.
+1. In Options, set Speed to half speed and Balls to juggle to 1. Choose Play,
+   and press Left Arrow for Juggling.
+2. Press Down Arrow to toss the ball. A high note tells you that it is at the
+   top.
+3. Then it ticks down, a tick for each row. When the ticks get brighter, press
+   Down Arrow again.
+4. For Coin Drop, listen for the slide, and press the button on that side at
+   once.
+5. For Docking, press Right Arrow until your high ticks come about as often as
+   the low ticks of the target. When two bells sound, press Down Arrow.
+
+F1 tells you what to do at any time. The rest of this page is about the new
+kinds of game. Their practice is in Options, under Practice for the new kinds
+of game.
+
+## The first ten minutes with the new kinds
+
+1. In Options, choose a new kind of game. In Help, open Learn the sounds. Play
+   the four tracks, then the beats: near, almost there, now.
 2. Choose Relay, one track. You need one key only: A. Listen to the rhythm and
    press on the last beat.
 3. Choose Relay, two tracks. The keys are A and F, low and high.
 4. Go on with four tracks. Then try the sorter in the same order.
 5. Choose Docking, ring at rest. The ring is on F, on the far right. Move the
    pod there and press Space on the beat.
-6. When these go well, choose the easy level in the main menu.
+6. When these go well, choose the easy level in Options.
 
 ## Every sound
 
@@ -106,7 +123,7 @@ Backspace says the last message again.
 
 The automatic tests check that sounds match the game, and that a scripted
 player can play using only the sounds. When this was written, no blind person
-had tested version 1.0.0. Nor had it been tried with each screen reader, or by
+had tested version 1.1.0. Nor had it been tried with each screen reader, or by
 a person judging whether the sounds are pleasant and easy to tell apart.
 Please report what you find at [the project's issues
 page](https://github.com/krperry/led-gravity/issues).

@@ -1,12 +1,14 @@
 # LED Gravity
 
-Three reflex games of falling lights in the style of the LED handhelds of
-about 1980. Sort falling cells into two bins, keep orbs bouncing, and guide
-cargo pods into a moving ring. Everything falls on a steady beat, and the beat
-gets faster.
+Mattel's Gravity of 1980, made again for blind and sighted players. You can
+play it entirely by ear. Sighted players get a field made of lights. Both play
+the same games by the same rules.
 
-You can play it entirely by ear. Sighted players see four tracks of lights.
-Both play the same games by the same rules.
+It has the three games of the original: Juggling, Coin Drop and Docking. There
+are only three buttons.
+
+Play starts the original. Everything that is different from it is a choice in
+Options, such as newer kinds of game.
 
 ## Start
 
@@ -23,10 +25,87 @@ and use:
 It speaks through JAWS, NVDA or another running screen reader, and uses
 Windows speech if there is none.
 
-New to the game? Open Practice, then Learn the sounds.
+New to the game? Open Help, then Learn the sounds.
 [ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
 
 ## How to play
+
+First choose a game. Left is Juggling, the middle is Coin Drop, and Right is
+Docking.
+
+Juggling lasts 45 seconds. Three balls lie at the bottom. Press the button
+under a ball to toss it up. Press again when it comes down, at the hit line or
+below it. Each toss is a point.
+
+The later you toss a ball, the higher it goes. But if you press before the hit
+line or after the bottom, the ball bounces and comes to rest. Then you can
+toss it again.
+
+The three balls have notes, low on the left and high on the right. You hear a
+note when a ball turns at the top. As it comes down it ticks in each row. The
+ticks get brighter at the hit line. Toss it then!
+
+Coin Drop has 25 coins. Each waits at the top, and then it falls fast. Press
+the button under it. The sooner you catch it, the more points: 9 at the top,
+and 1 at the bottom.
+
+You hear where the coin waits, and a slide when it falls. Only your first
+press counts, so don't press too soon.
+
+At first all coins come on the left. After three catches in a row there are
+two columns, and points count double. After three more there are three, and
+they count three times. A miss takes a column away.
+
+Docking has 9 levels of 20 seconds. Press any button to start. The target
+moves down again and again. Your craft stands still until you press Right.
+Right makes it faster, and Left slower.
+
+The target ticks low, and your craft ticks high, with a lower note in each
+lower row. When two bells sound, your craft is in the middle of the target.
+Press the middle button to dock. It is easiest when both move at almost the
+same speed.
+
+Each docking is 100 points, and each second left on the last level that you
+finish is 5 more. But don't dock too soon: in less than 1 second it costs 100
+points, and on level 9 in less than 3 seconds it costs 90. Level 9 also has a
+bonus of 10.
+
+To ask: S for the score, T for the time or the coins that are left, and L for
+where everything is.
+
+| Key | What it does |
+|---|---|
+| Left Arrow | The left button |
+| Down Arrow or Space bar | The middle button |
+| Right Arrow | The right button |
+| S | Score |
+| T | Time, or the coins that are left |
+| L | Where everything is |
+| Backspace | The last message again |
+| F1 | What to do now. Press it again for the full help page. |
+| Escape | Stop the game and open the game menu |
+
+## Options
+
+- **Kind of game:** the original, or one of the newer kinds below
+- **Speed:** regular, half speed, 50 percent faster or super fast
+- **Balls to juggle:** 3, 2 or 1
+- **First level of Docking:** 1, 2, 3, 4, 5, 6, 7, 8 or 9
+
+Only games with the original's own choices, which are named first, count for
+its high scores.
+
+The sounds and speech for blind players are on at first. Turn them off in
+Settings, under Sounds for blind players, and only the sounds of the handheld
+are left.
+
+[RESEARCH.md](RESEARCH.md) says how the original was studied and what is not
+known.
+
+## How to play the new kinds
+
+Choose one in Options, under Kind of game. Their practice is there too, under
+Practice for the new kinds of game.
 
 Things fall down four tracks, eight rows each. The keys of the tracks are A,
 S, D and F, from left to right. Each track has a note of its own, from low on
@@ -47,7 +126,7 @@ before or after is fine too.
   Move the pod with Left and Right Arrow, or put it on a track with A, S, D or
   F. When it is at the bottom and above the ring, press Space.
 
-## Keys
+## Keys of the new kinds
 
 | Key | What it does |
 |---|---|
@@ -65,7 +144,7 @@ before or after is fine too.
 S is always a track here, never the score. The question keys change nothing,
 but the game goes on while you listen. To take your time, press Escape first.
 
-## Rules
+## Rules of the new kinds
 
 - **The window** is open for two rows: from one row before the beat at the
   bottom until one row after it. The yellow frame on the screen shows it.
@@ -84,7 +163,7 @@ but the game goes on while you listen. To take your time, press Escape first.
 - **Speed:** after every 8 catches things fall 7 percent faster, down to a
   limit.
 
-## Levels
+## Levels of the new kinds
 
 | Level | Seconds for a row | At the fastest | At the same time | Ring |
 |---|---|---|---|---|
@@ -95,7 +174,7 @@ but the game goes on while you listen. To take your time, press Escape first.
 A pod takes 1.4 times as long for each row, and there is only one at a time.
 Two things never reach the bottom at the same moment, on any level.
 
-## Practice
+## Practice for the new kinds
 
 Practice is slow, does not count misses against you, and ends after 12 things:
 the relay and the sorter with one, two or four tracks, and docking with a ring
@@ -169,7 +248,10 @@ line](https://cli.github.com/).
 
 ## Files
 
-- `game.py`: the rules, with no sound, picture or keys
+- `classic.py`: the rules of the original, with no sound, picture or keys
+- `handheld.py`: the keys, words and sounds of the original
+- `original.py`: starts the original or a newer kind of game
+- `game.py`: the rules of the new kinds of game
 - `LICENSE`: the MIT license
 - `engine.py`: the steady clock under the rules
 - `main.py`: this game's keys, words and use of sounds
@@ -194,6 +276,5 @@ The installer also contains Python, pygame-ce (LGPL), numpy,
 accessible_output2 and other libraries under their own licenses. Their texts
 are in the `licenses` folder where the game is installed.
 
-This is a new game in the style of the late 1970s. It is not connected with
-Mattel or any other maker, and contains no part of their programs, manuals or
-artwork.
+This is a fan-made game. It is not connected with Mattel, and contains no part
+of its programs, manuals, recordings or artwork.

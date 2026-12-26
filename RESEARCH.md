@@ -1,12 +1,21 @@
 # Research
 
-LED Gravity is a new design. This says what was read about the handhelds that
-inspired it, and what is different on purpose.
+The game that Play starts is Mattel's Gravity of 1980. This says what is known
+about it, how it was found, and what is a guess.
 
 ## Sources
 
-Read on 24 December 2026:
+Read on 24 and 25 December 2026:
 
+- **Manual:** [Internet
+  Archive](https://archive.org/details/manuals-handheld-games-Mattel-Gravity),
+  with its printed update about scores
+- **Video:** [YouTube,
+  99vpTlDvl8Q](https://www.youtube.com/watch?v=99vpTlDvl8Q), used for all
+  speeds
+- **Video:** [YouTube,
+  iTwmzqKvpXE](https://www.youtube.com/watch?v=iTwmzqKvpXE), used to see all
+  three games
 - [Electronic Plastic on
   Gravity](https://www.electronicplastic.com/game/?company=mattel&id=353&search=type%3ATT)
 - [Sean Riddle on the first Mattel LED
@@ -14,25 +23,35 @@ Read on 24 December 2026:
 - [Handheld Empire on Mattel's
   games](https://handheldempire.com/manufacturer.jsp?manufacturer=40)
 
-Not available to the program that did the research, so nothing here relies on
-it:
+## How it plays
 
-- [MobyGames on Gravity](https://www.mobygames.com/game/235356/gravity/)
+| Fact | Finding | Source |
+|---|---|---|
+| Lights | 3 columns by 9 rows, and 3 digits | manual, videos |
+| Juggling | 45 seconds, 1 point for a toss, at the hit line or below it | manual |
+| A ball | slows down on its way up, stays at the top for about half a second, and is back at the hit line about 1.7 s after a toss from the bottom | video |
+| Coin Drop | 25 coins, 9 to 1 points, times the number of columns | manual |
+| A coin | waits 0.9 to 2.3 s, then falls a row in about 0.067 s | video |
+| Docking | 9 levels of 20 seconds, 100 points each, and 5 for each second left at the last | manual |
+| Docking too soon | costs 100 points, or 90 on level 9, which also has a bonus of 10 | the update |
 
-## What the sources say
+## Guesses
 
-- Electronic Plastic gives 1980 for Mattel's Gravity, number 8291, with an LED
-  display, buttons and switches, and one 9-volt battery.
-- It had three games for reflexes and coordination: Juggling, Coin Drop and
-  Docking. Mattel first advertised it as Catastrophe.
-- Sean Riddle names a patent and the chip, but no rules.
+- The speeds of each level of Docking and of your craft. An early level was
+  measured, and the others follow from it.
+- What a button does before a coin falls. Here it spoils the catch.
+- How high a ball goes from each of the three lowest rows
+- The notes of the sounds
 
-No source tells how its games were played.
+## Not in the original
 
-## Different on purpose
+- Other speeds, fewer balls, and a higher first level of Docking
+- The sounds that tell a blind player what the lights show, and all speech.
+  One setting turns them off.
 
-Three games of falling and catching are an idea that Gravity had too. All of
-this is an original choice for this game:
+## The new kinds of game
+
+They are not from any handheld. These are their own ideas:
 
 - Four tracks with a note each, eight rows, and the beat that gets quicker
 - Cells of two kinds and their bins
@@ -51,5 +70,6 @@ this is an original choice for this game:
   Football, by the same author, under the MIT License.
 - **Icon:** drawn by `picture.py`.
 
-No program, manual, picture or sound of an old handheld was copied or run for
-this game.
+No program, picture or recording of the handheld is in this game. Its sounds
+are made again from arithmetic. The manual and the videos were only used to
+learn how it plays.

@@ -129,7 +129,7 @@ def test_a_game_ends_and_keeps_the_record(app):
 
 def test_every_game_and_practice_starts(app):
     surface = pygame.Surface((1200, 900))
-    for name in [*MODES, *app.pages["Practice"][:8]]:
+    for name in [*MODES, *app.pages[main.DRILLS][:8]]:
         app.actions()[name]()
         app.draw_board(surface)
         press(app, pygame.K_RETURN)
