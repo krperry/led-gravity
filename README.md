@@ -206,8 +206,10 @@ All three extended games use the level. Practice is always easy.
 
 The game remembers your choices and high scores in `%APPDATA%\LED Gravity`.
 
-- Sounds for blind players: on or off. When off, a game has only the arcade
+- Sounds for blind players: on or off. When off, a game has only the game
   sounds and no speech.
+- Game sounds: on or off. These are all the other sounds in a game. When off,
+  the sounds for blind players and the opening announcement do not change.
 - Announcements: full, short or off
 - Speakers: stereo or mono. Mono takes the pan away. The notes still tell the
   four tracks apart.
