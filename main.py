@@ -59,7 +59,7 @@ GUIDE = [
 
 class App(OriginalFirst, Shell):
     NAME = "LED Gravity"
-    VERSION = "1.3.0"                    # keep the same as pyproject.toml
+    VERSION = "1.4.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "ticking": "Result volume",
         "track0": "Track volume", "track1": "Track volume",
