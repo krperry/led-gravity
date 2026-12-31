@@ -68,8 +68,9 @@ thing on another.
 ## What speech does
 
 While things fall, the game says nothing by itself. The sounds tell it all.
-The words of the last event are on the screen, and Backspace reads them. G, M
-and P speak when you ask. The other sounds are softer while the game speaks.
+The words of the last event are on the screen, and Backspace or Grave, the key
+above Tab, reads them. G and W speak when you ask. The other sounds are softer
+while the game speaks.
 
 ## Exercises
 
@@ -106,7 +107,7 @@ Settings, then Announcements, has three choices:
 - **Short:** fewer words.
 - **Off:** only what you must act on.
 
-Backspace says the last message again.
+Backspace or Grave, the key above Tab, says the last message again.
 
 ## If something is wrong
 

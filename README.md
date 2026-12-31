@@ -70,7 +70,7 @@ finish is 5 more. But don't dock too soon: in less than 1 second it costs 100
 points, and on level 9 in less than 3 seconds it costs 90. Level 9 also has a
 bonus of 10.
 
-To ask: S for the score, T for the time or the coins that are left, and L for
+To ask: S for the score, T for the time or the coins that are left, and W for
 where everything is.
 
 | Key | What it does |
@@ -80,8 +80,8 @@ where everything is.
 | Right Arrow | The right button |
 | S | Score |
 | T | Time, or the coins that are left |
-| L | Where everything is |
-| Backspace | The last message again |
+| W | Where everything is |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 
@@ -147,10 +147,9 @@ before or after is fine too.
 | Left and Right Arrow | Send a cell into the left or right bin, or move the pod |
 | Space bar | Dock the pod |
 | Enter | Start, and go on after a game |
-| G | Score, how many in a row, and the speed |
-| M | Misses |
-| P | What is falling and where, the ring, and your gate |
-| Backspace | The last message again |
+| G | Score, how many in a row, the speed, and the misses |
+| W | What is falling and where, the ring, and your gate |
+| Backspace, or Grave (`) | The last message again |
 | Escape | Stop the game and open the game menu |
 | F1 | What to do now. Press it again for the full help page. |
 
@@ -229,9 +228,8 @@ Circle, X is Square and Y is Triangle.
 | --- | --- |
 | Directional pad or left stick, left and right | Send a cell into the left or right bin, or move the pod. |
 | A | Start, dock the pod, and go on after a game. |
-| B | Misses. |
+| B or Y | Score, how many in a row, the speed, and the misses. |
 | X | What is falling and where, the ring, and your gate. |
-| Y | Score, how many in a row, and the speed. |
 | Left bumper | Track 2. |
 | Right bumper | Track 3. |
 | Left trigger | Track 1, far left. |

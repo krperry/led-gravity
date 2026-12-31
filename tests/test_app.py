@@ -84,11 +84,12 @@ def test_questions(app):
     put(app, ROUND, 2, -90)
     before = app.game.score, app.game.misses, len(app.game.things)
     press(app, pygame.K_g)
-    assert app.spoken[-1] == "0 points. 0 in a row. Speed 1."
+    assert app.spoken[-1] == "0 points. 0 in a row. Speed 1. 0 of 5 misses."
     press(app, pygame.K_m)
     assert app.spoken[-1] == "0 of 5 misses."
-    press(app, pygame.K_p)
-    assert app.spoken[-1] == "Round on D, row 2. Your gate is A."
+    for key in (pygame.K_w, pygame.K_p):
+        press(app, key)
+        assert app.spoken[-1] == "Round on D, row 2. Your gate is A."
     assert before == (app.game.score, app.game.misses, len(app.game.things))
 
 
@@ -96,7 +97,7 @@ def test_docking_by_keys(app):
     begin(app, DOCK, ring_rests=True)
     app.game.ring = 2
     put(app, POD, 1)
-    press(app, pygame.K_p)
+    press(app, pygame.K_w)
     assert app.spoken[-1] == "Pod on S, row 0. Ring on D."
     press(app, pygame.K_SPACE)
     assert heard(app, "bump")
